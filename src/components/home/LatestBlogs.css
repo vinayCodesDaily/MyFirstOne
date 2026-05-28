@@ -1,0 +1,146 @@
+.blogs-section {
+  padding: 80px 1.5rem;
+  background: #f8fafc;
+  font-family: "Segoe UI", sans-serif;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* HEADER */
+.blogs-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  margin-bottom: 48px;
+  flex-wrap: wrap;
+}
+
+.badge {
+  background: #fef3c7;
+  color: #92400e;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 14px;
+  border-radius: 20px;
+  text-transform: uppercase;
+}
+
+.blogs-header h2 {
+  font-size: 2rem;
+  margin: 8px 0;
+}
+
+.blogs-header p {
+  color: #64748b;
+}
+
+.view-btn {
+  border: 1.5px solid #0ea5e9;
+  color: #0ea5e9;
+  padding: 10px 24px;
+  border-radius: 10px;
+  text-decoration: none;
+}
+
+/* GRID */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 24px;
+}
+
+/* CARD */
+.blog-card {
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+  transition: 0.25s;
+}
+
+.blog-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.1);
+}
+
+.thumb {
+  position: relative;
+  display: block;
+  height: 200px;
+  overflow: hidden;
+}
+
+.thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.category {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: #f59e0b;
+  color: white;
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 20px;
+}
+
+.body {
+  padding: 22px;
+}
+
+.body h3 a {
+  text-decoration: none;
+  color: #0f172a;
+}
+
+.excerpt {
+  color: #64748b;
+  font-size: 14px;
+  margin: 10px 0;
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 14px;
+}
+
+.read-more {
+  color: #0ea5e9;
+  text-decoration: none;
+}
+
+/* SKELETON */
+.skeleton-card {
+  height: 320px;
+  border-radius: 16px;
+  background: linear-gradient(90deg,#f1f5f9 25%,#e2e8f0 50%,#f1f5f9 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* STATES */
+.error-box {
+  text-align: center;
+  padding: 40px;
+  background: #fef2f2;
+  border-radius: 16px;
+}
+
+.empty {
+  text-align: center;
+  padding: 40px;
+  color: #94a3b8;
+}
