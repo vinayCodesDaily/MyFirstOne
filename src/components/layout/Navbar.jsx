@@ -8,16 +8,29 @@ const navLinks = [
   { label: "Blog", href: "/blog" },
   { label: "About Us", href: "/about" },
   { label: "Contact", href: "/enquiry" },
+  
 ];
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [currentPath, setCurrentPath] = useState(window.location.pathname);
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20);
+    const handleLocationChange = () => {
+      setCurrentPath(window.location.pathname);
+    };
+
     window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    window.addEventListener("popstate", handleLocationChange);
+    document.addEventListener("click", handleLocationChange);
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("popstate", handleLocationChange);
+      document.removeEventListener("click", handleLocationChange);
+    };
   }, []);
 
   return (
@@ -27,7 +40,7 @@ export default function Navbar() {
         {/* Logo */}
         {/* Logo */}
         <a href="/" className="logo">
-          <img
+          <img className="logo-img"
             src="https://sgholidaysresorts.com/wp-content/uploads/2022/03/SGA-Trasparent-logo.webp"
             alt="SGA Transparent logo"
             width="80"
@@ -44,14 +57,19 @@ export default function Navbar() {
         <ul className="nav-links">
           {navLinks.map((link) => (
             <li key={link.href}>
-              <a href={link.href} className="nav-link">
+              <a href={link.href} className={`nav-link ${currentPath === link.href ? "active" : ""}`}>
                 {link.label}
               </a>
             </li>
           ))}
+          <li>
+            <a href="https://hopatlas.com/" className={`flight-btn ${currentPath === "https://hopatlas.com/" ? "active-btn" : ""}`}>
+              Flight Booking
+            </a>
+          </li>
 
           <li>
-            <a href="/enquiry" className="book-btn">
+            <a href="/enquiry" className={`book-btn ${currentPath === "/enquiry" ? "active-btn" : ""}`}>
               Book Now
             </a>
           </li>
@@ -73,7 +91,11 @@ export default function Navbar() {
         <ul>
           {navLinks.map((link) => (
             <li key={link.href}>
-              <a href={link.href} onClick={() => setMenuOpen(false)}>
+              <a 
+                href={link.href} 
+                className={currentPath === link.href ? "active-mobile" : ""}
+                onClick={() => setMenuOpen(false)}
+              >
                 {link.label}
               </a>
             </li>

@@ -1,40 +1,42 @@
+import React from "react";
+
 export default function Footer() {
   return (
     <footer style={styles.footer}>
       <div style={styles.container}>
         <div style={styles.section}>
-          <h3>About Us</h3>
-          <p>We provide the best travel experiences worldwide.</p>
+          <h3>About SG Holidays Resorts</h3>
+          <p>Explore unforgettable travel experiences across India and beyond. Our curated packages ensure comfort, adventure, and memories that last a lifetime.</p>
         </div>
 
         <div style={styles.section}>
           <h3>Quick Links</h3>
           <ul style={styles.list}>
-            <li><a href="#home">Home</a></li>
-            <li><a href="#packages">Packages</a></li>
-            <li><a href="#destinations">Destinations</a></li>
-            <li><a href="#contact">Contact</a></li>
+            <li><a href="/" style={styles.link}>Home</a></li>
+            <li><a href="/packages" style={styles.link}>Packages</a></li>
+            <li><a href="/destinations" style={styles.link}>Destinations</a></li>
+            <li><a href="/about" style={styles.link}>About Us</a></li>
           </ul>
         </div>
 
         <div style={styles.section}>
           <h3>Follow Us</h3>
           <div style={styles.social}>
-            <a href="#facebook">Facebook</a> |
-            <a href="#twitter">Twitter</a> |
-            <a href="#instagram">Instagram</a>
+            <a href="#" style={styles.socialLink}>Facebook</a>
+            <a href="#" style={styles.socialLink}>Twitter</a>
+            <a href="#" style={styles.socialLink}>Instagram</a>
           </div>
         </div>
 
         <div style={styles.section}>
           <h3>Contact</h3>
-          <p>Email: info@travel.com</p>
-          <p>Phone: +1-800-123-4567</p>
+          <p>Email: <a href="mailto:info@sgholidaysresorts.com" style={styles.link}>info@sgholidaysresorts.com</a></p>
+          <p>Phone: +91‑800‑123‑4567</p>
         </div>
       </div>
 
       <div style={styles.bottom}>
-        <p>&copy; 2026 Travel Hub. All Rights Reserved.</p>
+        <p>&copy; {new Date().getFullYear()} SG Holidays Resorts. All Rights Reserved.</p>
       </div>
     </footer>
   );
@@ -42,15 +44,15 @@ export default function Footer() {
 
 const styles = {
   footer: {
-    backgroundColor: "#333",
+    background: "linear-gradient(135deg, #0d47a1, #1976d2)",
     color: "#fff",
-    padding: "40px 20px",
+    padding: "60px 20px",
     marginTop: "50px",
   },
   container: {
     display: "grid",
-    gridTemplateColumns: "repeat(4, 1fr)",
-    gap: "20px",
+    gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
+    gap: "30px",
     maxWidth: "1200px",
     margin: "0 auto",
   },
@@ -60,15 +62,27 @@ const styles = {
   list: {
     listStyle: "none",
     padding: 0,
+    margin: 0,
+  },
+  link: {
+    color: "#ffeb3b",
+    textDecoration: "none",
   },
   social: {
     display: "flex",
-    gap: "10px",
+    flexDirection: "column",
+    gap: "8px",
+  },
+  socialLink: {
+    color: "#ffeb3b",
+    textDecoration: "none",
+    fontWeight: "500",
   },
   bottom: {
     textAlign: "center",
-    borderTop: "1px solid #555",
+    borderTop: "1px solid rgba(255,255,255,0.3)",
     paddingTop: "20px",
     marginTop: "20px",
+    fontSize: "0.9rem",
   },
 };

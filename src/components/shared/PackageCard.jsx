@@ -26,7 +26,6 @@ export default function PackageCard({ pkg }) {
 
   const {
     id,
-    name        = "Holiday Package",
     image,
     destination = "",
     duration    = "",
@@ -36,6 +35,8 @@ export default function PackageCard({ pkg }) {
     reviews,
     tag,
   } = pkg;
+
+  const name = pkg.title || pkg.name || "Holiday Package";
 
   const imgSrc  = (!image || imgError) ? FALLBACK_IMAGE : image;
   const discount = original_price && original_price > price

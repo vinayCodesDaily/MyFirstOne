@@ -106,12 +106,17 @@ export default function FeaturedPackages() {
 
       {/* Packages */}
       {!loading && !error && packages.length > 0 && (
-        <div className="packages-grid">
-
+        <div className="packages-grid" style={{
+          display: "grid",
+          gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
+          gap: "2rem",
+          justifyItems: "center"
+        }}>
           {packages.map((pkg) => (
-            <PackageCard key={pkg.id} pkg={pkg} />
+            <div key={pkg.id} style={{ boxShadow: "0 4px 12px rgba(0,0,0,0.1)", width: "100%", maxWidth: "350px" }}>
+              <PackageCard pkg={pkg} />
+            </div>
           ))}
-
         </div>
       )}
 

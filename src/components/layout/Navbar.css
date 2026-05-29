@@ -6,6 +6,7 @@
   right: 0;
   z-index: 1000;
   background: rgba(255,255,255,0.85);
+
   backdrop-filter: blur(10px);
   border-bottom: 1px solid transparent;
   transition: all 0.3s ease;
@@ -21,11 +22,19 @@
 .nav-container {
   max-width: 1200px;
   margin: auto;
-  height: 80px;
+
+  height: 110px;
+
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 1.5rem;
+
+  padding: 20px 1.5rem;
+}
+
+.logo-img {
+  height: 90px;
+  width: auto;
 }
 
 /* LOGO */
@@ -71,7 +80,7 @@
 .nav-link {
   text-decoration: none;
   color: #334155;
-  font-size: 14px;
+  font-size: 20px;
   padding: 6px 14px;
   border-radius: 8px;
   transition: 0.2s;
@@ -82,9 +91,34 @@
   color: #0ea5e9;
 }
 
-/* BOOK BUTTON */
-.book-btn {
+.nav-link.active {
   background: #0ea5e9;
+  color: white !important;
+}
+
+.mobile-menu a.active-mobile {
+  color: #0ea5e9 !important;
+  font-weight: 700;
+  padding-left: 8px;
+  border-left: 3px solid #0ea5e9;
+}
+
+/* BOOK BUTTON */
+.flight-btn {
+  background: #e9410e;
+  color: white;
+  padding: 8px 18px;
+  border-radius: 8px;
+  font-weight: 600;
+  text-decoration: none;
+  margin-left: 8px;
+  transition: 0.2s;
+}
+.flight-btn:hover {
+  background: #2ea4df;
+}
+.book-btn {
+  background: #c41818f8;
   color: white;
   padding: 8px 18px;
   border-radius: 8px;

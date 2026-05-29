@@ -115,8 +115,6 @@ function EmptyState() {
 /* ---------------- BLOG CARD ---------------- */
 
 function BlogCard({ blog, index, featured }) {
-  const [hovered, setHovered] = useState(false);
-
   const {
     id,
     title = "Blog Post",
@@ -126,8 +124,6 @@ function BlogCard({ blog, index, featured }) {
     content = "",
     category,
     author,
-    author_image,
-    published_at,
   } = blog;
 
   const href = `/blog/${slug || id}`;
@@ -139,12 +135,14 @@ function BlogCard({ blog, index, featured }) {
   return (
     <article
       className={`blog-card ${featured ? "featured" : ""}`}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
       style={{ animationDelay: `${index * 80}ms` }}
     >
       <a href={href} className="thumb">
-        <img src={image} alt={title} />
+        <img 
+          src={image && image.startsWith('http') ? image : `${API_BASE}/${image || 'placeholder.jpg'}`} 
+          alt={title} 
+          onError={(e) => { e.target.onerror = null; e.target.src = 'https://via.placeholder.com/400x300?text=No+Image'; }}
+        />
         {category && <span className="category">{category}</span>}
       </a>
 

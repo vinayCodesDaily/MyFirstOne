@@ -1,7 +1,7 @@
-
 .featured-packages {
-  padding: 80px 1.5rem;
+  padding: 80px 2rem;
   width: 100%;
+  max-width: 1200px;
   margin: 0 auto;
   font-family: 'Segoe UI', sans-serif;
 }
@@ -27,7 +27,7 @@
 .featured-title {
   font-size: clamp(1.6rem, 3vw, 2.4rem);
   font-weight: 700;
-  color: #0f172a;
+  color: #f2fadc;
   margin: 0 0 12px;
 }
 
@@ -41,8 +41,9 @@
 
 .packages-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 24px;
+  justify-content: center;
 }
 
 .error-box {
@@ -117,12 +118,10 @@
 
 .skeleton-image {
   height: 200px;
-  background: linear-gradient(
-    90deg,
-    #f1f5f9 25%,
-    #e2e8f0 50%,
-    #f1f5f9 75%
-  );
+  background: linear-gradient(90deg,
+      #f1f5f9 25%,
+      #e2e8f0 50%,
+      #f1f5f9 75%);
   background-size: 200% 100%;
   animation: shimmer 1.4s infinite;
 }
